@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 
 public record OrderItem(String product, int quantity, Money price) {
     public OrderItem {
-        if (quantity < 1) {
-            throw new IllegalArgumentException("Quantity must be over than 0!");
+        if (quantity < 1 || quantity > 10) {
+            throw new IllegalArgumentException("Quantity must be from 1 to 10!");
         }
     }
 

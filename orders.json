@@ -1,0 +1,33 @@
+[ {
+  "id" : "53f75623-a6e1-4176-b546-e7f85d0e45d7",
+  "lines" : [ {
+    "product" : "Clean Architecture",
+    "quantity" : 1,
+    "price" : {
+      "amount" : 450
+    }
+  }, {
+    "product" : "Domain-Driven Design",
+    "quantity" : 2,
+    "price" : {
+      "amount" : 620
+    }
+  } ],
+  "status" : "PAID"
+}, {
+  "id" : "f6923199-8656-4288-8703-c6c8d823209c",
+  "lines" : [ {
+    "product" : "Refactoring",
+    "quantity" : 1,
+    "price" : {
+      "amount" : 540
+    }
+  }, {
+    "product" : "Clean Code (eBook)",
+    "quantity" : 1,
+    "price" : {
+      "amount" : 320
+    }
+  } ],
+  "status" : "PAID"
+} ]

@@ -1,10 +1,10 @@
 package org.application.designing.presentation;
 
 import org.application.designing.application.Notifier;
+import org.application.designing.application.OrderQueries;
 import org.application.designing.application.OrderService;
 import org.application.designing.application.PaymentGateway;
-import org.application.designing.data.MemoryOrderRepositoryImpl;
-import org.application.designing.application.OrderRepository;
+import org.application.designing.data.JsonOrderRepositoryImpl;
 import org.application.designing.data.NotifierImpl;
 import org.application.designing.data.PaymentGatewayImpl;
 import org.application.designing.domain.Money;
@@ -15,11 +15,12 @@ import java.util.List;
 
 public class Main {
 
-    private static final OrderRepository orderRepository = new MemoryOrderRepositoryImpl();
+    private static final JsonOrderRepositoryImpl jsonOrderRepository = new JsonOrderRepositoryImpl();
+    private static final OrderQueries orderQueries = jsonOrderRepository;
     private static final Notifier notifier = new NotifierImpl();
     private static final PaymentGateway paymentGateway = new PaymentGatewayImpl();
     private static final OrderService orderService = new OrderService(
-            orderRepository, notifier, paymentGateway);
+            jsonOrderRepository, notifier, paymentGateway);
 
     static void main(String[] args) {
         var orderOne = List.of(
@@ -37,5 +38,8 @@ public class Main {
 
         orderService.payOrder(orderOneId);
         orderService.payOrder(orderTwoId);
+
+        System.out.println("Order summaries (CQRS-lite):");
+        orderQueries.findAll().forEach(System.out::println);
     }
 }

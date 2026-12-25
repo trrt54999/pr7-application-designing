@@ -6,9 +6,25 @@ import java.util.List;
 import java.util.UUID;
 
 public class Order {
-    private final UUID id = UUID.randomUUID();
-    private final List<OrderItem> lines = new ArrayList<>();
-    private OrderStatus orderStatus = OrderStatus.NEW;
+    private final UUID id;
+    private final List<OrderItem> lines;
+    private OrderStatus orderStatus;
+
+    public Order() {
+        this.id = UUID.randomUUID();
+        this.lines = new ArrayList<>();
+        this.orderStatus = OrderStatus.NEW;
+    }
+
+    private Order(UUID id, List<OrderItem> lines, OrderStatus orderStatus) {
+        this.id = id;
+        this.lines = new ArrayList<>(lines);
+        this.orderStatus = orderStatus;
+    }
+
+    public static Order rehydrate(UUID id, List<OrderItem> lines, OrderStatus status) {
+        return new Order(id, lines, status);
+    }
 
     public void addItem(OrderItem item) {
         if (orderStatus != OrderStatus.NEW) {
@@ -38,5 +54,9 @@ public class Order {
 
     public OrderStatus getOrderStatus() {
         return orderStatus;
+    }
+
+    public List<OrderItem> getLines() {
+        return List.copyOf(lines);
     }
 }
